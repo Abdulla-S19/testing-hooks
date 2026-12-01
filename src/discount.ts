@@ -19,3 +19,12 @@ export function discountPercent(original: number, discounted: number): number {
   if (original <= 0) return 0;
   return Math.round(((original - discounted) / original) * 10000) / 100;
 }
+
+export function applyCoupon(price: number, coupon: string): number {
+  if (price < 0) {
+    throw new Error("Price cannot be negative");
+  }
+
+  const discount = coupon === "SAVE10" ? 10 : coupon === "SAVE20" ? 20 : 0;
+  return applyDiscount(price, discount);
+}
